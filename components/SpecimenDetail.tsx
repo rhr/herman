@@ -533,6 +533,13 @@ const SpecimenDetail: React.FC<SpecimenDetailProps> = ({
                 <p className="text-[10px] font-bold text-emerald-600 mb-1">{locationHierarchy}</p>
                 <p className="text-sm text-slate-800 leading-relaxed mb-3">{specimen.localityDescription}</p>
 
+                {specimen.elevation && (
+                  <div className="mb-3">
+                    <p className="text-slate-500 text-[10px] uppercase font-bold mb-1">Elevation</p>
+                    <p className="text-sm text-slate-700">{specimen.elevation}</p>
+                  </div>
+                )}
+
                 {specimen.habitat && (
                   <div className="mb-3">
                     <p className="text-slate-500 text-[10px] uppercase font-bold mb-1">Habitat</p>

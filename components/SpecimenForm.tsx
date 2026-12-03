@@ -699,6 +699,19 @@ const SpecimenForm: React.FC<SpecimenFormProps> = ({ initialData, onSubmit, onCa
               </div>
             </div>
 
+            <div className="col-span-2">
+              <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Elevation</label>
+              <input
+                type="text"
+                placeholder="e.g. 1200 m, 3000-3500 m, 4000 ft"
+                value={formData.elevation || ''}
+                onChange={e => setFormData({...formData, elevation: e.target.value})}
+                maxLength={100}
+                className="w-full p-2 border border-slate-200 rounded-lg text-sm"
+                title="Elevation as written on label, including units"
+              />
+            </div>
+
             <div className="flex items-end col-span-2">
               <Button type="button" variant="outline" className="w-full text-xs" onClick={getLocation}>
                 Get Current Location
