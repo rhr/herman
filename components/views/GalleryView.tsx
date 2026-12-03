@@ -9,6 +9,7 @@ import PileSidebar from '../PileSidebar';
 import Button from '../Button';
 import AddToPileModal from '../AddToPileModal';
 import { useSpecimenUrl } from '../../hooks/useSpecimenUrl';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 
 interface GalleryViewProps {
   specimens: Specimen[];
@@ -62,6 +63,11 @@ const GalleryView: React.FC<GalleryViewProps> = ({
   const [showAddToPileModal, setShowAddToPileModal] = useState(false);
 
   const activePile = piles.find(p => p.id === activePileId);
+
+  const trimmedSearch = searchQuery.trim();
+  useDocumentTitle(
+    [trimmedSearch && `“${trimmedSearch}”`, activePile?.name].filter(Boolean).join(' in ')
+  );
 
   const toggleColumn = (colId: ColumnId) => {
     const newSelection = visibleColumns.includes(colId)

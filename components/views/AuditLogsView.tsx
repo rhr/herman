@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { apiClient } from '../../services/apiClient';
 import { AuditLog } from '../../types';
 import Button from '../Button';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 
 const TABLE_OPTIONS = [
   { value: '', label: 'All Tables' },
@@ -21,6 +22,7 @@ const OPERATION_OPTIONS = [
 ];
 
 export default function AuditLogsView() {
+  useDocumentTitle('Audit Logs');
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

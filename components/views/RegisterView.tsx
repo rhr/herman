@@ -6,8 +6,10 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Button from '../Button';
 import { apiClient } from '../../services/apiClient';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 
 const RegisterView: React.FC = () => {
+  useDocumentTitle('Register');
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const token = searchParams.get('token');

@@ -5,6 +5,7 @@ import SpecimenDetail from '../SpecimenDetail';
 import Button from '../Button';
 import { useSpecimenUrl } from '../../hooks/useSpecimenUrl';
 import { apiClient } from '../../services/apiClient';
+import { useDocumentTitle, specimenTitle } from '../../hooks/useDocumentTitle';
 
 interface SpecimenDetailViewProps {
   specimens: Specimen[];
@@ -66,6 +67,8 @@ const SpecimenDetailView: React.FC<SpecimenDetailViewProps> = ({
 
   // Use specimen from list if available, otherwise use fetched specimen
   const specimen = specimenFromList || fetchedSpecimen;
+
+  useDocumentTitle(specimen ? specimenTitle(specimen) : fetchError ? 'Specimen not found' : `Specimen ${id}`);
 
   const currentSpecimenIndex = useMemo(() => {
     return specimens.findIndex(s => s.id === specimenId);

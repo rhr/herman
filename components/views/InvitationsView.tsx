@@ -2,6 +2,7 @@ import { useState, useEffect, FormEvent } from 'react';
 import { apiClient } from '../../services/apiClient';
 import { Invitation } from '../../types';
 import Button from '../Button';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 
 type InvitationStatus = 'pending' | 'used' | 'revoked' | 'expired';
 
@@ -56,6 +57,7 @@ interface InvitationsViewProps {
 }
 
 export default function InvitationsView({ isAdmin }: InvitationsViewProps) {
+  useDocumentTitle('Invitations');
   const [invitations, setInvitations] = useState<Invitation[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

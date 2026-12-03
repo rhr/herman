@@ -5,6 +5,7 @@ import SpecimenForm from '../SpecimenForm';
 import Button from '../Button';
 import { useSpecimenUrl } from '../../hooks/useSpecimenUrl';
 import { apiClient } from '../../services/apiClient';
+import { useDocumentTitle, specimenTitle } from '../../hooks/useDocumentTitle';
 
 interface EditSpecimenViewProps {
   specimens: Specimen[];
@@ -56,6 +57,8 @@ const EditSpecimenView: React.FC<EditSpecimenViewProps> = ({
 
   // Use specimen from list if available, otherwise use fetched specimen
   const specimen = specimenFromList || fetchedSpecimen;
+
+  useDocumentTitle(`Edit ${specimen ? specimenTitle(specimen) : `Specimen ${id}`}`);
 
   const handleCancel = () => {
     if (specimenId) {
