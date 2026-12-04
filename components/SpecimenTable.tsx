@@ -5,7 +5,7 @@ import { Specimen } from '../types';
 import { formatCollectionDate } from '../utils/formatters';
 
 export type ColumnId = 'specimen' | 'code' | 'family' | 'genus' | 'locality' | 'habitat' | 'collector' | 'collectorNumber' | 'date' | 'createdAt' | 'updatedAt' | 'id';
-export type SortableColumnId = 'id' | 'family' | 'genus' | 'collector' | 'collectorNumber' | 'date' | 'createdAt' | 'updatedAt';
+export type SortableColumnId = 'id' | 'code' | 'family' | 'genus' | 'collector' | 'collectorNumber' | 'date' | 'createdAt' | 'updatedAt';
 export type SortDirection = 'asc' | 'desc';
 
 interface SpecimenTableProps {
@@ -63,7 +63,7 @@ const SpecimenTable: React.FC<SpecimenTableProps> = ({
     }
   };
 
-  const sortableColumns: SortableColumnId[] = ['id', 'family', 'genus', 'collector', 'collectorNumber', 'date', 'createdAt', 'updatedAt'];
+  const sortableColumns: SortableColumnId[] = ['id', 'code', 'family', 'genus', 'collector', 'collectorNumber', 'date', 'createdAt', 'updatedAt'];
 
   const renderHeader = (colId: ColumnId) => {
     const labels: Record<ColumnId, string> = {

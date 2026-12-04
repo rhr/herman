@@ -491,7 +491,7 @@ async def get_all_specimens(
     page: int = Query(1, ge=1, description="Page number (starts at 1)"),
     page_size: int = Query(50, ge=1, le=200, description="Items per page (max 200)"),
     search: Optional[str] = Query(None, description="Search query for scientific name, family, or collector"),
-    sort_by: Optional[str] = Query(None, description="Field to sort by (id, family, genus, collector, collector_number, collection_date, created_at, updated_at)"),
+    sort_by: Optional[str] = Query(None, description="Field to sort by (id, code, family, genus, collector, collector_number, collection_date, created_at, updated_at)"),
     sort_direction: Optional[str] = Query("asc", description="Sort direction (asc or desc)"),
     pile_id: Optional[int] = Query(None, description="Filter specimens by pile ID"),
     ids: Optional[str] = Query(None, description="Comma-separated list of specimen IDs to fetch"),
@@ -546,10 +546,12 @@ async def get_all_specimens(
     # Apply sorting
     sort_field_map = {
         'id': Specimen.id,
+        'code': Specimen.code,
         'family': Specimen.family,
         'genus': Specimen.genus,
         'collector': Specimen.collector,
         'collector_number': Specimen.collector_number,
+        'collectorNumber': Specimen.collector_number,  # CamelCase alias
         'collection_date': Specimen.collection_date,
         'date': Specimen.collection_date,  # Alias for collection_date
         'created_at': Specimen.created_at,
